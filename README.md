@@ -2,7 +2,7 @@
 
 ### Programmer & Architect · MSc Computer Science
 
-Full-stack developer in Turku, Finland, building web applications and ML systems, often implementing the underlying algorithms from scratch.
+Full-stack developer in Turku, Finland. I design systems end to end and like implementing the underlying algorithms from scratch: Transformers, BM25 ranking, HTTP parsers, Linux containers.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jishnu-sen)
 [![Email](https://img.shields.io/badge/Email-6D4AFF?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:jishsen@protonmail.com)
@@ -11,9 +11,9 @@ Full-stack developer in Turku, Finland, building web applications and ML systems
 
 ## About Me
 
-I build full-stack web applications and machine learning systems, from Next.js/TypeScript products to Transformer models written from first principles in PyTorch. My work spans retrieval and RAG pipelines, real-time speech translation, and DevOps infrastructure on Kubernetes and AWS. I tend to implement core algorithms directly to understand them properly.
+I like understanding a system by building its core pieces myself. That has led me to make a decoder-only Transformer in PyTorch without `nn.Transformer`, a RAG search engine using BM25 and Reciprocal Rank Fusion, an incremental HTTP/1.1 parser on raw TCP sockets, and a Linux container runtime written against kernel syscalls. On the system-design side I have built a streaming speech-translation service (browser audio capture, WebSocket transport, GPU inference backend), retrieval and RAG pipelines, and Next.js/TypeScript products.
 
-I hold an MSc in Computer Science from Åbo Akademi University, where my thesis surveyed large language models for code generation, and I have a background in research and data work as well. Currently open to full-stack, backend, and ML engineering roles as well as open-source collaborations. 
+I hold an MSc in Computer Science from Åbo Akademi University, where my thesis surveyed large language models for code generation. I have a background in research, and I currently evaluate AI-generated code and multimodal output (Three.js animations, browser games, slide decks) against functional requirements. Open to full-stack, backend, and ML engineering roles as well as open-source collaborations.
 
 ---
 
@@ -33,13 +33,31 @@ I hold an MSc in Computer Science from Åbo Akademi University, where my thesis 
 
 **DevOps & Tools**
 
-[![](https://skillicons.dev/icons?i=docker,kubernetes,jenkins,ansible,aws,git,vercel,linux)](https://skillicons.dev)
+[![](https://skillicons.dev/icons?i=docker,kubernetes,aws,git,vercel,linux)](https://skillicons.dev)
 
-Also: Streamlit, Shadcn/ui, React Hook Form, Zod, sqlc, goose, sentence-transformers, faster-whisper, Docker Compose, Argo CD.
+Also: Streamlit, Shadcn/ui, React Hook Form, Zod, sqlc, goose, sentence-transformers, faster-whisper, Docker Compose.
 
 ---
 
 ## Featured Projects
+
+### Finnish-to-English Live Speech Translator
+`FastAPI` · `faster-whisper` · `MarianMT` · `WebSocket` — [Repository](https://github.com/Psybernetic7/finnish-translator)
+
+A real-time speech translation web app. The browser captures 16 kHz microphone audio and streams it to a FastAPI inference backend running on a GPU.
+
+- Web Audio API `AudioWorklet` capture streamed over WebSocket, so audio is transcribed incrementally while the user is still speaking
+- faster-whisper large-v3-turbo for Finnish ASR and Helsinki-NLP MarianMT for translation, with automatic GPU/CPU detection and quantisation
+- Flush protocol guaranteeing zero audio loss between recording sessions
+
+### Linux Container Runtime (Virtual Filesystem)
+`Python` · `ctypes` · `cgroup v2` — [Repository](https://github.com/Psybernetic7/Virtual_Filesystem)
+
+An in-memory Unix-like filesystem with a REPL, extended with a container runtime that talks to the kernel directly.
+
+- Namespace isolation (UTS, PID, mount, network, IPC) through `ctypes` syscall wrappers, plus `pivot_root`, cgroup v2 resource limits and capability dropping
+- Hierarchical filesystem tree with O(1) child lookup, symbolic links, wildcard search and grep
+- Multi-user ACL permissions (owner/group/others, root escalation) enforced at every path resolution step, and AES-encrypted state persistence
 
 ### McKenna GPT — Character-Level Transformer Language Model
 `Python` · `PyTorch` · `CUDA` · `yt-dlp` — [Repository](https://github.com/Psybernetic7/mckenna-gpt)
@@ -51,6 +69,16 @@ A 10.8M-parameter decoder-only Transformer implemented from first principles —
 - Best-validation checkpointing and train/validation gap monitoring to prevent overfitting on a small corpus
 - Interactive CLI with temperature and top-k sampling
 
+### RAG Search Engine
+`Python` · `sentence-transformers` · `cross-encoder` · `Google GenAI` · `NumPy` — [Repository](https://github.com/Psybernetic7/rag-search-engine)
+
+A CLI search engine over a movie dataset implementing classic IR, neural retrieval, and retrieval-augmented generation end to end, as modular `keyword`, `semantic`, `hybrid`, `evaluation` and `augmented_generation` stages.
+
+- BM25 built from the ranking formula up (`k1=1.5`, `b=0.75`) with Porter stemming and stopword removal
+- Semantic search with `all-MiniLM-L6-v2` (384-dim) plus hybrid search using weighted fusion and Reciprocal Rank Fusion
+- Three re-ranking strategies — per-document LLM scoring, batch JSON ranking, and a local `ms-marco-TinyBERT-L2-v2` cross-encoder — trading off latency, cost, and quality
+- Evaluation harness computing precision@k, recall@k, and F1 against a hand-labelled golden dataset
+
 ### Cloud File Storage & Management Platform
 `Next.js 15` · `TypeScript` · `Appwrite` · `Tailwind` · `Vercel` — [Live Demo](https://cloud-storage-omega-five.vercel.app/sign-in) · [Repository](https://github.com/Psybernetic7/cloud-storage)
 
@@ -61,32 +89,23 @@ A full-stack cloud storage app where users securely upload, organize, search, an
 - Real-time debounced search and flexible sorting (name, date, size) without a dedicated search service
 - Storage dashboard with a Recharts radial chart breaking usage down by file category; drag-and-drop uploads up to 50 MB
 
-### RAG Search Engine
-`Python` · `sentence-transformers` · `cross-encoder` · `Google GenAI` · `NumPy` — [Repository](https://github.com/Psybernetic7/rag-search-engine)
+---
 
-A CLI search engine over a movie dataset implementing classic IR, neural retrieval, and retrieval-augmented generation end to end.
+## Built From Scratch
 
-- BM25 built from the ranking formula up (`k1=1.5`, `b=0.75`) with Porter stemming and stopword removal
-- Semantic search with `all-MiniLM-L6-v2` (384-dim) plus hybrid search using weighted fusion and Reciprocal Rank Fusion
-- Three re-ranking strategies — per-document LLM scoring, batch JSON ranking, and a local `ms-marco-TinyBERT-L2-v2` cross-encoder — trading off latency, cost, and quality
-- Evaluation harness computing precision@k, recall@k, and F1 against a hand-labelled golden dataset
+Algorithms and protocols I implement myself to understand them properly:
 
-### Finnish-to-English Live Speech Translator
-`FastAPI` · `faster-whisper` · `MarianMT` · `WebSocket` — [Repository](https://github.com/Psybernetic7/finnish-translator)
-
-A real-time speech translation web app that captures 16 kHz microphone audio in the browser and streams it to a FastAPI inference backend.
-
-- Web Audio API `AudioWorklet` capture streamed over WebSocket for low-latency transcription
-- faster-whisper large-v3-turbo for Finnish ASR and Helsinki-NLP MarianMT for translation, with automatic GPU/CPU detection and quantisation
-- Flush protocol guaranteeing zero audio loss between recording sessions
+- **Transformer** with causal multi-head attention, no framework layers ([mckenna-gpt](https://github.com/Psybernetic7/mckenna-gpt))
+- **BM25** ranking and **Reciprocal Rank Fusion** ([rag-search-engine](https://github.com/Psybernetic7/rag-search-engine))
+- **HTTP/1.1 over raw TCP** with an incremental state-machine request parser, in progress ([http-server](https://github.com/Psybernetic7/http-server))
+- **Linux container runtime** on namespaces, `pivot_root` and cgroup v2 ([Virtual_Filesystem](https://github.com/Psybernetic7/Virtual_Filesystem))
 
 ---
 
 ## Currently Learning
 
-- **HTTP from TCP** (Go) — implementing HTTP/1.1 from scratch on raw TCP sockets, bypassing `net/http`. Incremental state-machine request parsing is done; response writing, routing, and chunked encoding are in progress. [Repository](https://github.com/Psybernetic7/http-server)
 - *Operating Systems: Three Easy Pieces* (Arpaci-Dusseau).
-- **Ray-tracing in C++** - [Repository](https://github.com/Psybernetic7/ray-tracer)
+- *Designing Data-Intensive Applications* (Martin Kleppmann).
 
 ---
 
