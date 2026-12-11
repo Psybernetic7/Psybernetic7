@@ -2,7 +2,7 @@
 
 ### Software Developer · C++, Python, TypeScript · MSc Computer Science
 
-Developer in Turku, Finland. I design systems end to end and like implementing the underlying algorithms from scratch: ray tracing and bounding volume hierarchies, Transformers, BM25 ranking, Linux containers.
+Developer in Turku, Finland. I design systems end to end and like implementing the underlying algorithms from scratch. Recently been working on ray tracing and bounding volume hierarchies. Before this, worked on Transformers, BM25 ranking, Linux containers.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jishnu-sen)
 [![Email](https://img.shields.io/badge/Email-6D4AFF?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:jishsen@protonmail.com)
@@ -11,7 +11,7 @@ Developer in Turku, Finland. I design systems end to end and like implementing t
 
 ## About Me
 
-I like understanding a system by building its core pieces myself. That has led me to write a multithreaded C++ ray tracer that estimates rooftop solar energy and runs in the browser through WebAssembly, a decoder-only Transformer in PyTorch without `nn.Transformer`, a RAG search engine using BM25 and Reciprocal Rank Fusion, and a Linux container runtime written against kernel syscalls. On the system-design side I have built a streaming speech-translation service (browser audio capture, WebSocket transport, GPU inference backend), the backend and AI layer of a 3D digital twin that placed third in a Valmet hackathon challenge, retrieval and RAG pipelines, and Next.js/TypeScript products.
+I like understanding a system by building its core pieces myself. That has led me to write a multithreaded C++ ray tracer that estimates rooftop solar energy and runs in the browser through WebAssembly. I also wrote a decoder-only Transformer in PyTorch without `nn.Transformer`, a RAG search engine using BM25 and Reciprocal Rank Fusion, and a Linux container runtime written against kernel syscalls. On the system-design side I have built a streaming speech-translation service (browser audio capture, WebSocket transport, GPU inference backend), the backend and AI layer of a 3D digital twin that placed third in a Valmet hackathon challenge, retrieval and RAG pipelines, and Next.js/TypeScript products.
 
 I hold an MSc in Computer Science from Åbo Akademi University, where my thesis surveyed large language models for code generation, and I have a background in research. Open to full-stack, backend, C++ and ML engineering roles as well as open-source collaborations.
 
